@@ -1,0 +1,71 @@
+# .github/branch-protection.yml
+# Branch protection rules for this repository
+
+rules:
+  # Protection for main branch
+  - pattern: "main"
+    required_status_checks:
+      strict: true
+      contexts:
+        - "cypress-tests"
+        - "build"
+    required_pull_request_reviews:
+      required_approving_review_count: 1
+      dismiss_stale_reviews: true
+      require_code_owner_reviews: false
+    restrictions: null
+    required_linear_history: true
+    allow_force_pushes: false
+    allow_deletions: false
+    enforce_admins: false
+    lock_branch: false
+    allow_fork_syncing: true
+
+  # Protection for develop branch
+  - pattern: "develop"
+    required_status_checks:
+      strict: false
+      contexts:
+        - "cypress-tests"
+    required_pull_request_reviews:
+      required_approving_review_count: 0
+    restrictions: null
+    required_linear_history: false
+    allow_force_pushes: false
+    allow_deletions: false
+    enforce_admins: false
+
+  # Protection for release branches
+  - pattern: "release/**"
+    required_status_checks:
+      strict: true
+      contexts:
+        - "cypress-tests"
+    required_pull_request_reviews:
+      required_approving_review_count: 1
+    restrictions: null
+    required_linear_history: false
+    allow_force_pushes: true
+    allow_deletions: false
+
+  # No protection for feature branches (default)
+  - pattern: "feature/**"
+    required_status_checks: null
+    required_pull_request_reviews: null
+    restrictions: null
+    required_linear_history: false
+    allow_force_pushes: true
+    allow_deletions: true
+
+  # Protection for hotfix branches
+  - pattern: "hotfix/**"
+    required_status_checks:
+      strict: true
+      contexts:
+        - "cypress-tests"
+    required_pull_request_reviews:
+      required_approving_review_count: 1
+    restrictions: null
+    required_linear_history: false
+    allow_force_pushes: true
+    allow_deletions: false
