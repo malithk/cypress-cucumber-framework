@@ -1,0 +1,28 @@
+{
+  "name": "cypress-cucumber-framework",
+  "version": "1.0.0",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run --spec \"**/*.feature\"",
+    "test:headed": "cypress run --headed --spec \"**/*.feature\"",
+    "test:chrome": "cypress run --browser chrome --spec \"**/*.feature\"",
+    "test:firefox": "cypress run --browser firefox --spec \"**/*.feature\"",
+      "ci:test": "npm run test",
+    "report:generate": "npx multiple-cucumber-html-reporter --jsonDir=cypress/cucumber-json --reportPath=cypress/reports"
+  },
+  "devDependencies": {
+    "cypress": "^13.0.0",
+    "cucumber": "^9.0.0",
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "multiple-cucumber-html-reporter": "^3.0.1"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": true,
+    "stepDefinitions": "cypress/e2e/**/*.js"
+  }
+  
+
+}
+
+  

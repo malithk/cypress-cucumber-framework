@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  cypress:
+    image: cypress/included:13.0.0
+    working_dir: /e2e
+    volumes:
+      - .:/e2e
+    command: npx cypress run --spec "**/*.feature"
